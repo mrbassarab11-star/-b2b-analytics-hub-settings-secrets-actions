@@ -1,0 +1,65 @@
+# Docker Compose для локальной разработки
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pg-analytics-dev
+    environment:
+      POSTGRES_USER: valery
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: analytics_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U valery"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  web:
+    build: .
+    container_name: b2b-analytics-dev
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=analytics_db
+      - DB_USER=valery
+      - DB_PASS=secret
+      - FLASK_ENV=development
+      - FLASK_DEBUG=True
+    networks:
+      - app-network
+
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:latest
+    container_name: cloudbeaver-dev
+    ports:
+      - "8978:8978"
+    volumes:
+      - cloudbeaver-workspace:/opt/cloudbeaver/workspace
+    networks:
+      - app-network
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
+  cloudbeaver-workspace:
+
+networks:
+  app-network:
+    driver: bridge

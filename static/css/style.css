@@ -1,0 +1,292 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Темы */
+:root {
+  --primary-color: #4361ee;
+  --accent-color: #3a0ca3;
+  --background-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border-color: #334155;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Dark mode по умолчанию */
+[data-bs-theme="dark"] {
+  --bg-color: var(--background-color);
+  --card-bg-color: var(--card-bg);
+  --text-color: var(--text-primary);
+  --text-muted: var(--text-secondary);
+  --border-color: #334155;
+}
+
+/* Light mode */
+[data-bs-theme="light"] {
+  --bg-color: #f1f5f9;
+  --card-bg-color: #ffffff;
+  --text-color: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+}
+
+/* Основные стили */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+/* Карточки */
+.card {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px var(--shadow-color);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px var(--shadow-color);
+}
+
+.card-header {
+  background-color: rgba(67, 97, 238, 0.1);
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 12px 12px 0 0 !important;
+}
+
+/* Кнопки */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(67, 97, 238, 0.3);
+}
+
+/* Анимации */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Глобальные фильтры */
+.filter-card {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Интерпретации */
+.interpretation {
+  min-height: 60px;
+  border-left: 3px solid var(--primary-color);
+  padding-left: 15px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Plotly графики */
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+  box-shadow: 0 2px 8px var(--shadow-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.chart-container canvas {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .row {
+    margin: 0 -0.5rem;
+  }
+  
+  .col-md-6, .col-md-3 {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
+  
+  .card {
+    margin-bottom: 1rem;
+  }
+  
+  .filter-card {
+    padding: 1rem;
+  }
+}
+
+/* Стили для кнопок в дашборде */
+.btn-show {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.btn-show:hover {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: scale(1.05);
+}
+
+/* Стили для селектов */
+.form-select {
+  background-color: var(--card-bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+/* Стили для input */
+.form-control {
+  background-color: var(--card-bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+/* Footer */
+.footer {
+  margin-top: auto;
+  background-color: var(--card-bg-color);
+  border-top: 1px solid var(--border-color);
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--card-bg-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-brand {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+/* Стили для заголовков */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* Стили для текста */
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.text-success {
+  color: #4ade80 !important;
+}
+
+.text-info {
+  color: #60a5fa !important;
+}
+
+.text-warning {
+  color: #fbbf24 !important;
+}
+
+/* Стили для карточек на главной странице */
+.card-body.text-center {
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.card-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.card-text.small {
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* Стили для кнопки перехода */
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  border-radius: 12px;
+}
+
+/* Стили для формы */
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+}
+
+/* Стили для таблиц */
+.table {
+  color: var(--text-color);
+}
+
+.table th {
+  border-top: none;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.table td {
+  border-top: 1px solid var(--border-color);
+}
+
+/* Стили для badge */
+.badge {
+  font-size: 0.75em;
+  font-weight: 500;
+}
+
+/* Стили для progress */
+.progress {
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--border-color);
+}
+
+.progress-bar {
+  background-color: var(--primary-color);
+}

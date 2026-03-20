@@ -1,0 +1,17 @@
+Промт 11: «Создай Dockerfile для запуска Flask-приложения»
+Цель: сгенерировать безопасный, production-ready Dockerfile — с multi-stage сборкой, минимальным image и копированием только необходимых файлов.
+==================================================================================================================================================
+Ты — DevOps-инженер. На основе структуры b2b_analytics_hub и requirements.txt создай Dockerfile.
+
+Требования:
+- Base image: python:3.12-slim
+- Multi-stage: builder → runner
+- Копировать только: app.py, config.py, models/, ai/, templates/, static/, requirements.txt, .env.example
+- Установить зависимости через pip install --no-cache-dir -r requirements.txt
+- EXPOSE 5000
+- CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
+- Не копировать .git, logs, data, или CSV-файлы
+- Добавить HEALTHCHECK (curl -f http://localhost:5000/ || exit 1)
+
+Верни ТОЛЬКО содержимое файла Dockerfile.  
+Сохрани файл в D:\FinalProject\b2b_analytics_hub\Dockerfile

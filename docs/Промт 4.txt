@@ -1,0 +1,20 @@
+Промт 4: «Создай app.py — основной Flask-сервер»
+Цель: инициализировать приложение с подключением к БД, роутами / и /dashboard, и интеграцией metrics.py + interpreter.py.
+==================================================================================================================================================
+Ты — senior Flask-разработчик. На основе config.py, models/metrics.py и ai/interpreter.py создай app.py.
+
+Требования:
+- Импортируй Config из config.py
+- Создай `app = Flask(__name__)`, `app.config.from_object(Config)`
+- Реализуй:
+  * `/` → render_template('index.html') — стартовая страница (заглушка: 4 карточки с mock-значениями)
+  * `/dashboard` → render_template('dashboard.html')
+  * `/api/metric` → GET с параметрами: metric, start_date, end_date, filters (JSON)
+    - Выполняет SQL из METRICS[metric]["sql"] с подстановкой дат
+    - Вызывает generate_interpretation()
+    - Возвращает {"data": ..., "interpretation": "..."}
+- Используй psycopg2.connect (не SQLAlchemy), pool через SimpleConnectionPool
+- Не добавляй CORS, auth, или админку — только ядро.
+
+Верни ТОЛЬКО код файла app.py.  
+Сохрани файл в D:\FinalProject\b2b_analytics_hub\app.py

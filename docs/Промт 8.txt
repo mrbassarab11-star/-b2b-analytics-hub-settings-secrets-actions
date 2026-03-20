@@ -1,0 +1,19 @@
+Промт 8: «Создай static/js/dashboard.js»
+Цель: реализовать интерактивность дашборда — выбор метрики, фильтры, вызов /api/metric, рендер графиков через Plotly и отображение AI-интерпретации.
+==================================================================================================================================================
+Ты — frontend-разработчик. На основе dashboard.html, base.html и metrics.py создай static/js/dashboard.js.
+
+Требования:
+- При загрузке страницы: заполни все <select class="metric-select"> опциями из METRICS (name только)
+- Глобальные фильтры (period, region, manager, network) — сохраняй в const FILTERS = {}
+- При клике на кнопку «Показать» в квадранте:
+  * Собери URL: `/api/metric?metric=...&start=2026-03-01&end=2026-04-01&region_id=5&manager_id=12`
+  * Вызови fetch(), обработай response.json()
+  * Если type=="card": обнови innerHTML числа и интерпретации
+  * Если type=="bar"/"line": вызови Plotly.newPlot(el, data, layout)
+  * Обработка ошибок: показать "Ошибка загрузки"
+- Используй только vanilla JS, без jQuery
+- Не добавляй логику генерации данных — только отображение
+
+Верни ТОЛЬКО код файла dashboard.js.  
+Сохрани файл в D:\FinalProject\b2b_analytics_hub\static\js\dashboard.js

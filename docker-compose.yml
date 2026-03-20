@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    container_name: pg-analytics
+    environment:
+      POSTGRES_USER: valery
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: analytics_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - finalproject_pgdata:/var/lib/postgresql/data   # ← ваш том с данными
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U valery"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+    volumes:
+      - .:/app
+    environment:
+      - DB_HOST=pg-analytics
+      - DB_PORT=5432
+      - DB_NAME=analytics_db
+      - DB_USER=valery
+      - DB_PASS=secret
+    networks:
+      - app-network
+
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:latest
+    container_name: cloudbeaver
+    ports:
+      - "8978:8978"
+    volumes:
+      - cloudbeaver-workspace:/opt/cloudbeaver/workspace
+    networks:
+      - app-network
+    depends_on:
+      - db
+
+volumes:
+  finalproject_pgdata:
+    external: true
+  cloudbeaver-workspace:
+
+networks:
+  app-network:
+    driver: bridge
+    

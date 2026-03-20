@@ -1,0 +1,19 @@
+Промт 2: «Создай models/metrics.py»
+Цель: сгенерировать модуль метрик на основе подтверждённой схемы — только те метрики, которые реально вычислимы из fact_sales_b2b и справочников.
+==================================================================================================================================================
+Ты — data engineer. На основе schema_snapshot_v2.md и config.py создай файл models/metrics.py.
+
+Требования:
+- Используй только подтверждённые таблицы и колонки (без гипотез).
+- Реализуй 6 метрик (не больше), каждая как словарь в списке METRICS:
+  * name (str)
+  * description (str)
+  * sql (str, с %s для дат: start_date, end_date)
+  * type ("card", "bar", "pie", "line")
+  * unit (str)
+  * filters (list[str]): доступные фильтры (region_id, manager_id, network_id, client_type, category)
+- Пример метрики:
+  {"name": "Общая выручка", "sql": "SELECT SUM(revenue) FROM fact_sales_b2b WHERE sale_date >= %s AND sale_date < %s"}
+
+Верни ТОЛЬКО код файла models/metrics.py.  
+Сохрани файл в D:\FinalProject\b2b_analytics_hub\models\metrics.py

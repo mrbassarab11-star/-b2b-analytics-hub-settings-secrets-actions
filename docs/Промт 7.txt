@@ -1,0 +1,19 @@
+Промт 7: «Создай templates/dashboard.html»
+Цель: сгенерировать интерактивную страницу с 4 квадрантами, выпадающими списками метрик и блоками для графиков/карточек — на основе metrics.py и base.html.
+==================================================================================================================================================
+Ты — frontend-разработчик. На основе index.html, base.html и metrics.py создай templates/dashboard.html.
+
+Требования:
+- extends "base.html"
+- 2×2 grid (Bootstrap: row > col-md-6 ×2)
+- В каждом квадранте:
+  * <select class="metric-select"> с options из METRICS[i]["name"] (без пробелов в name)
+  * Кнопка «Показать**» (или галочка ✅) — при клике загружает данные через fetch('/api/metric?metric=...&start=2026-03-01&end=2026-04-01')
+  * Блок <div class="chart-container"></div> — для Plotly
+  * Блок <div class="interpretation"></div> — для AI-интерпретации
+- Вверху — глобальные фильтры: период (date range), регион, менеджер, сеть (выпадающие, mock-значения)
+- Используй только vanilla JS (без jQuery), fetch + Plotly.newPlot
+- Не добавляй backend-логику — только HTML + JS-заглушки
+
+Верни ТОЛЬКО код файла dashboard.html.  
+Сохрани файл в D:\FinalProject\b2b_analytics_hub\templates\dashboard.html

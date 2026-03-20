@@ -1,0 +1,22 @@
+Промт 3 (обновлённый): «Создай ai/interpreter.py с OpenRouter + .env»
+Цель: безопасная генерация AI-интерпретаций через OpenRouter — с хранением API-ключа в .env, без hardcode.
+==================================================================================================================================================
+Ты — security-aware Python-разработчик. На основе schema_snapshot_v2.md создай ai/interpreter.py.
+
+Требования:
+- Используй python-dotenv для загрузки LLM_API_KEY из .env
+- В .env будет: LLM_API_KEY="Openrouter+api-key", LLM_MODEL="LLM"
+- Функция: generate_interpretation(metric_name, value, prev_value, period, filters) -> str
+- Запрос к OpenRouter через requests.post к https://openrouter.ai/api/v1/chat/completions
+- Headers: {"Authorization": f"Bearer {LLM_API_KEY}", "Content-Type": "application/json"}
+- Payload: {
+    "model": LLM_MODEL,
+    "messages": [{"role": "user", "content": prompt}],
+    "temperature": 0.3
+}
+- Prompt: короткий (≤ 150 слов), деловой, на русском, 1–2 предложения, без технических терминов.
+- При ошибке (HTTP 401/429/timeout) — верни fallback: "AI: Не удалось сгенерировать интерпретацию. Проверьте API-ключ."
+- Не импортируй лишнее — только: os, dotenv, requests, json.
+
+Верни ТОЛЬКО код файла ai/interpreter.py.  
+Сохрани файл в D:\FinalProject\b2b_analytics_hub\ai\interpreter.py

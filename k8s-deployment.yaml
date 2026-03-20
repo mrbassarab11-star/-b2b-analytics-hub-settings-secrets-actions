@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: b2b-analytics-hub
+  labels:
+    app: b2b-analytics
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: b2b-analytics
+  template:
+    metadata:
+      labels:
+        app: b2b-analytics
+    spec:
+      containers:
+      - name: web
+        image: your-username/b2b-analytics-hub:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: DB_HOST
+          value: postgres.default.svc.cluster.local
+        - name: DB_PORT
+          value: "5432"
+        - name: DB_NAME
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: db-name
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: db-user
+        - name: DB_PASS
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: db-pass
+        - name: LLM_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: llm-secret
+              key: api-key
+        - name: LLM_MODEL
+          value: "openrouter/auto"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 5000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: b2b-analytics-hub
+  labels:
+    app: b2b-analytics
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 5000
+    protocol: TCP
+    name: http
+  selector:
+    app: b2b-analytics

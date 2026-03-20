@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid px-4 py-5">
+  <div class="row mb-5">
+    <div class="col-12">
+      <h1 class="display-4 mb-2">
+        <i class="fas fa-chart-line me-3" style="color: var(--accent-blue);"></i>Аналитика B2B
+      </h1>
+      <p class="text-secondary fs-5">Мониторинг ключевых показателей продаж в реальном времени</p>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="row g-4 mb-5">
+    {% for card in cards %}
+    <div class="col-lg-3 col-md-6">
+      <div class="card glow h-100">
+        <div class="card-body">
+          <h5 class="card-title">
+            <i class="fas fa-arrow-trend-up me-2" style="color: var(--accent-cyan);"></i>
+            {{ card["name"] }}
+          </h5>
+          <div class="metric-value">{{ card["value"] }}</div>
+          <p class="metric-subtitle mb-3">{{ card["period"] }}</p>
+          <div class="interpretation" style="min-height: 120px; padding: 1.2rem;">
+            <small style="font-size: 1.05rem; line-height: 1.8; color: var(--text-secondary);">{{ card["interpretation"] }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- CTA Section -->
+  <div class="row mt-5">
+    <div class="col-12">
+      <div class="card text-center py-5">
+        <div class="card-body">
+          <h2 class="mb-4">
+            <i class="fas fa-microscope me-2"></i>Детальный анализ
+          </h2>
+          <p class="text-secondary mb-4 fs-5">
+            Перейдите на интерактивный дашборд для углубленного анализа с фильтрацией по регионам, менеджерам и сетям
+          </p>
+          <a href="/dashboard" class="btn btn-primary btn-lg">
+            <i class="fas fa-arrow-right me-2"></i>Открыть Дашборд
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+Промт 6: «Создай templates/index.html»
+Цель: сгенерировать стартовую страницу с 4 карточками метрик и AI-интерпретацией — на основе metrics.py и interpreter.py.
+==================================================================================================================================================
+Ты — frontend-разработчик. На основе schema_snapshot_v2.md, metrics.py, interpreter.py и base.html создай templates/index.html.
+
+Требования:
+- Используй extends "base.html"
+- 4 карточки (col-md-3) в grid:
+  * Заголовок метрики (из METRICS[0]["name"])
+  * Большое значение (mock: 1 240 000 ₽)
+  * Подзаголовок: период (например, "Март 2026")
+  * Блок интерпретации: `<div class="interpretation">AI: Выручка выросла на 12%...</div>`
+- Кнопка внизу: «Перейти к детальному анализу» → /dashboard
+- Используй Bootstrap cards, тени, smooth fade-in (CSS transition)
+- Не добавляй JS — только HTML + Jinja2 placeholders (например: {{ metric_value }})
+
+Верни ТОЛЬКО код файла index.html.  
+Сохрани файл в D:\FinalProject\b2b_analytics_hub\templates\index.html

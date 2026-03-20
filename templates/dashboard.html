@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1 class="display-5 mb-1">
+        <i class="fas fa-sliders me-3" style="color: var(--accent-blue);"></i>Интерактивный Дашборд
+      </h1>
+      <p class="text-secondary">Выберите фильтры и метрики для анализа</p>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title mb-4">
+            <i class="fas fa-filter me-2"></i>Фильтры
+          </h5>
+          <div class="row g-3">
+            <!-- Date Range -->
+            <div class="col-lg-2 col-md-3 col-sm-6">
+              <label for="start-date" class="form-label">Начало периода</label>
+              <input type="date" class="form-control" id="start-date" value="2025-01-01">
+            </div>
+            <div class="col-lg-2 col-md-3 col-sm-6">
+              <label for="end-date" class="form-label">Конец периода</label>
+              <input type="date" class="form-control" id="end-date" value="2025-12-31">
+            </div>
+
+            <!-- Filters -->
+            <div class="col-lg-2 col-md-3 col-sm-6">
+              <label for="region-filter" class="form-label">Регион</label>
+              <select class="form-select" id="region-filter">
+                <option value="">Все регионы</option>
+                {% for r in regions %}
+                <option value="{{ r.id }}">{{ r.name[:30] }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-lg-2 col-md-3 col-sm-6">
+              <label for="manager-filter" class="form-label">Менеджер</label>
+              <select class="form-select" id="manager-filter">
+                <option value="">Все менеджеры</option>
+                {% for m in managers %}
+                <option value="{{ m.id }}">{{ m.name[:25] }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-lg-2 col-md-3 col-sm-6">
+              <label for="network-filter" class="form-label">Сеть</label>
+              <select class="form-select" id="network-filter">
+                <option value="">Все сети</option>
+                {% for n in networks %}
+                <option value="{{ n.id }}">{{ n.name[:25] }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-lg-2 col-md-3 col-sm-6">
+              <label for="client-type-filter" class="form-label">Тип клиента</label>
+              <select class="form-select" id="client-type-filter">
+                <option value="">Все типы</option>
+                {% for ct in client_types %}
+                <option value="{{ ct }}">{{ ct }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metrics Cards -->
+  {% for i in range(6) %}
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="row align-items-center mb-3">
+            <div class="col-md-6">
+              <h5 class="card-title mb-0">
+                <i class="fas fa-chart-bar me-2" style="color: var(--accent-cyan);"></i>
+                <span>Метрика</span>
+              </h5>
+            </div>
+            <div class="col-md-6 text-md-end">
+              <select class="form-select form-select-sm d-inline-block w-auto metric-select">
+                {% for metric in metrics %}
+                <option value="{{ loop.index0 }}">{{ metric.name | trim }}</option>
+                {% endfor %}
+              </select>
+              <button class="btn btn-primary btn-sm ms-2 btn-show">
+                <i class="fas fa-play me-1"></i>Показать
+              </button>
+            </div>
+          </div>
+
+          <div class="chart-container" style="min-height: 300px;"></div>
+          <div class="interpretation mt-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/plotly.min.js') }}"></script>
+<script>
+// Добавим METRICS в глобальную область видимости
+window.METRICS = {{ metrics | tojson | safe }};
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
